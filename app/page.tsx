@@ -1,55 +1,37 @@
-"use client";
-
-import { useState } from "react";
 import Navigation from "@/components/Navigation";
-import Hero from "@/components/sections/Hero";
-import WhoWeHelp from "@/components/sections/WhoWeHelp";
-import WhyThisWorks from "@/components/sections/WhyThisWorks";
-import HowItWorks from "@/components/sections/HowItWorks";
-import Testimonials from "@/components/sections/Testimonials";
+import AudienceSection from "@/components/sections/AudienceSection";
+import CheckScope from "@/components/sections/CheckScope";
+import Credibility from "@/components/sections/Credibility";
 import FAQ from "@/components/sections/FAQ";
-import Pricing from "@/components/sections/Pricing";
+import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/sections/Footer";
-import CalendarModal from "@/components/CalendarModal";
-
-// Google Form for Talent Applications
-const TALENT_FORM_URL = "https://forms.gle/BgGQK3o2tJCiJosx9";
-const CALENDAR_URL = "https://calendar.app.google/2Q9w7NuDhySy6LHA9";
+import Hero from "@/components/sections/Hero";
+import LeadMagnet from "@/components/sections/LeadMagnet";
+import OfferLadder from "@/components/sections/OfferLadder";
+import Pricing from "@/components/sections/Pricing";
+import ProblemSection from "@/components/sections/ProblemSection";
+import ProcessSection from "@/components/sections/ProcessSection";
+import ResourcesSection from "@/components/sections/ResourcesSection";
 
 export default function Home() {
-  const [showCalendar, setShowCalendar] = useState(false);
-
-  const openTalentForm = () => {
-    window.open(TALENT_FORM_URL, "_blank", "noopener,noreferrer");
-  };
-
-  const openCalendar = () => {
-    window.open(CALENDAR_URL, "_blank", "noopener,noreferrer");
-  };
-
   return (
-    <main className="relative">
-      <Navigation
-        onBookCall={openCalendar}
-        onApplyTalent={openTalentForm}
-      />
-      <Hero
-        onBookCall={openCalendar}
-        onApplyTalent={openTalentForm}
-      />
-      <div className="section-divider" />
-      <WhoWeHelp />
-      <HowItWorks />
-      <div className="section-divider" />
-      <WhyThisWorks />
-      <Testimonials onBookCall={openCalendar} />
-      <div className="section-divider" />
-      <FAQ />
-      <Pricing onBookCall={openCalendar} />
+    <>
+      <Navigation />
+      <main id="main-content" className="relative">
+        <Hero />
+        <ProblemSection />
+        <AudienceSection />
+        <OfferLadder />
+        <CheckScope />
+        <Credibility />
+        <ProcessSection />
+        <ResourcesSection />
+        <Pricing />
+        <LeadMagnet />
+        <FAQ />
+        <FinalCTA />
+      </main>
       <Footer />
-
-      {/* Global Modals */}
-      {showCalendar && <CalendarModal onClose={() => setShowCalendar(false)} />}
-    </main>
+    </>
   );
 }

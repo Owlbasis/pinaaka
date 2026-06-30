@@ -1,18 +1,42 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { JetBrains_Mono, Sora } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
-const inter = Inter({
+const sora = Sora({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-sans",
+  display: "swap",
 });
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const description =
+  "Turn your AI-built prototype into a launch-ready product. Charcoal Labs checks auth, payments, database, APIs, LLM costs, observability, deployment, and production risks before launch.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.charcoallabs.com"),
-  title: "MVP & Product Development Company | Charcoal Labs",
-  description: "Get scoped projects delivered by vetted, AI-enabled talent. Starting at $10/hour. We scope your work, match talent, add architecture guidance, and deliver.",
-  keywords: ["project outsourcing", "talent hiring", "software development", "freelance developers", "project delivery"],
+  title: "AI App Launch Checklist & Production Readiness Audit | Charcoal Labs",
+  description,
+  keywords: [
+    "AI app production readiness",
+    "AI app launch checklist",
+    "vibe coded app production ready",
+    "Cursor app launch checklist",
+    "Lovable app production ready",
+    "Bolt app production ready",
+    "AI SaaS launch checklist",
+    "AI app security checklist",
+    "Stripe webhook checklist",
+    "Supabase RLS checklist",
+    "LLM cost control for SaaS",
+    "AI app audit",
+    "SaaS production readiness checklist",
+  ],
   alternates: {
     canonical: "/",
   },
@@ -26,8 +50,8 @@ export const metadata: Metadata = {
     apple: "/logo.png",
   },
   openGraph: {
-    title: "MVP & Product Development Company | Charcoal Labs",
-    description: "Get scoped projects delivered by vetted, AI-enabled talent. Starting at $10/hour.",
+    title: "AI App Launch Checklist & Production Readiness Audit | Charcoal Labs",
+    description,
     url: "https://www.charcoallabs.com",
     siteName: "Charcoal Labs",
     images: [
@@ -35,29 +59,37 @@ export const metadata: Metadata = {
         url: "/logo.png",
         width: 800,
         height: 600,
-        alt: "Charcoal Labs Logo",
+        alt: "Charcoal Labs logo",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MVP & Product Development Company | Charcoal Labs",
-    description: "Get scoped projects delivered by vetted, AI-enabled talent. Starting at $10/hour.",
+    title: "AI App Launch Checklist & Production Readiness Audit | Charcoal Labs",
+    description,
     images: ["/logo.png"],
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Charcoal Labs",
-  "url": "https://www.charcoallabs.com",
-  "logo": "https://www.charcoallabs.com/logo.png",
-  "sameAs": [
+  "@type": "ProfessionalService",
+  name: "Charcoal Labs",
+  url: "https://www.charcoallabs.com",
+  logo: "https://www.charcoallabs.com/logo.png",
+  description,
+  email: "hello@charcoallabs.com",
+  areaServed: "Worldwide",
+  sameAs: [
     "https://www.linkedin.com/in/charcoal-labs-a085663a1/",
-    "https://x.com/CharcoalLabs"
-  ]
+    "https://x.com/CharcoalLabs",
+  ],
+  serviceType: [
+    "AI app launch checklist",
+    "Production readiness audit",
+    "AI app rescue sprint",
+  ],
 };
 
 export default function RootLayout({
@@ -66,7 +98,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <Script
           id="microsoft-clarity"
@@ -82,7 +114,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} antialiased`}>
+      <body className={`${sora.variable} ${jetBrainsMono.variable} antialiased`}>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -1,89 +1,121 @@
-"use client";
+import { ArrowRight, Check } from "lucide-react";
 
-import { motion, useInView, type Variants } from "framer-motion";
-import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
+const plans = [
+  {
+    name: "Free Checklist",
+    price: "Free",
+    bestFor: "Curious founders",
+    includes: [
+      "Basic launch-readiness checklist",
+      "Auth, database, payments, API, LLM, deployment checks",
+    ],
+    cta: "Download Free Checklist",
+    href: "#lead-magnet",
+  },
+  {
+    name: "Checklist Pro",
+    price: "$49",
+    bestFor: "Solo builders",
+    includes: [
+      "150-point checklist",
+      "Scoring sheet",
+      "Priority matrix",
+      "Issue tracker",
+    ],
+    cta: "Get Checklist Pro",
+    href: "mailto:hello@charcoallabs.com?subject=Launch%20Checklist%20Pro",
+  },
+  {
+    name: "Production Kit",
+    price: "$199",
+    bestFor: "Serious founders",
+    includes: [
+      "Templates",
+      "Code patterns",
+      "SOPs",
+      "Fix recipes",
+      "Launch scorecard",
+    ],
+    cta: "Get Production Kit",
+    href: "mailto:hello@charcoallabs.com?subject=Production%20Kit",
+    featured: true,
+  },
+  {
+    name: "Risk Report",
+    price: "$399",
+    bestFor: "Pre-launch teams",
+    includes: [
+      "App risk score",
+      "Production-readiness report",
+      "Critical issues",
+      "Top fix roadmap",
+    ],
+    cta: "Run Audit",
+    href: "mailto:hello@charcoallabs.com?subject=AI%20App%20Risk%20Report",
+  },
+  {
+    name: "Rescue Sprint",
+    price: "From $3,000",
+    bestFor: "Urgent launches",
+    includes: [
+      "Human-reviewed audit",
+      "Hands-on hardening",
+      "Launch support",
+    ],
+    cta: "Apply for Sprint",
+    href: "mailto:hello@charcoallabs.com?subject=AI%20App%20Rescue%20Sprint",
+  },
+];
 
-interface PricingProps {
-    onBookCall?: () => void;
-}
+export default function Pricing() {
+  return (
+    <section id="pricing" className="section border-y border-[var(--border-soft)] bg-[var(--bg-secondary)]">
+      <div className="container">
+        <div className="max-w-3xl">
+          <h2>Start with a checklist. Upgrade when the risk is real.</h2>
+          <p className="lead mt-5">
+            The funnel starts without a call. Choose the level of evidence and help your
+            launch needs.
+          </p>
+        </div>
 
-export default function Pricing({ onBookCall }: PricingProps) {
-    const engagementPaths = [
-        {
-            title: "When things aren't fully clear yet",
-            description: "We start by exploring the problem and shaping the right direction.",
-            color: "bg-[#FDE047]", // Yellow
-        },
-        {
-            title: "When you know what needs to be built",
-            description: "We define the scope upfront and deliver it end to end.",
-            color: "bg-[#F9A8D4]", // Pink
-            badge: "Most common"
-        }
-    ];
-
-    return (
-        <section id="pricing" className="section">
-            <div className="container">
-                <div className="text-center mb-12">
-                    <span className="inline-block text-[var(--accent)] text-sm font-semibold uppercase tracking-widest mb-4">
-                        Pricing
-                    </span>
-                    <h2 className="mb-4">
-                        Pricing based on scope, not guesses
-                    </h2>
-                    <p className="text-[var(--text-secondary)] max-w-2xl mx-auto text-lg">
-                        We agree on scope first. Pricing comes next. No surprises.
-                    </p>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12">
-                    {engagementPaths.map((path, index) => (
-                        <div
-                            key={index}
-                            className={`${path.color} rounded-2xl text-center flex flex-col justify-center min-h-[200px] p-8 relative transition-all duration-300 hover:scale-[1.02]`}
-                        >
-                            {path.badge && (
-                                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[var(--text-primary)] rounded-full text-xs font-bold text-white shadow-lg">
-                                    {path.badge}
-                                </div>
-                            )}
-                            <h3 className="text-xl font-bold mb-4 text-[var(--text-primary)]">{path.title}</h3>
-                            <p className="text-[var(--text-primary)]/80 leading-relaxed">
-                                {path.description}
-                            </p>
-                        </div>
-                    ))}
-                </div>
-
-                <p className="text-center text-[var(--text-muted)] max-w-2xl mx-auto mb-16 italic">
-                    Many teams continue working with us beyond the first delivery as their needs evolve.
+        <div className="mt-10 grid gap-4 lg:grid-cols-5">
+          {plans.map((plan) => (
+            <article
+              key={plan.name}
+              className={`card flex min-h-[420px] flex-col p-5 ${
+                plan.featured ? "border-[var(--border-strong)] bg-[var(--accent-muted)]" : ""
+              }`}
+            >
+              <div className="min-h-[155px]">
+                <h3>{plan.name}</h3>
+                <p className="mono mt-4 text-3xl font-black text-[var(--accent)]">
+                  {plan.price}
                 </p>
+                <p className="mt-3 text-sm text-[var(--text-muted)]">
+                  Best for: {plan.bestFor}
+                </p>
+              </div>
 
-                <div className="text-center">
-                    <div className="mb-8">
-                        <p className="text-xl text-[var(--text-primary)] font-medium mb-2">
-                            You don't need to choose this now.
-                        </p>
-                        <p className="text-[var(--text-secondary)]">
-                            Most teams figure this out in a short conversation.
-                        </p>
-                    </div>
+              <ul className="mt-2 flex-1 space-y-3 text-sm text-[var(--text-secondary)]">
+                {plan.includes.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
-                    <div className="flex flex-col items-center gap-4">
-                        <button
-                            onClick={onBookCall}
-                            className="btn btn-primary"
-                        >
-                            Book a Strategy Call <ArrowRight className="w-5 h-5" />
-                        </button>
-                        <p className="text-xs text-[var(--text-muted)]">
-                            What we'll do: understand your intent → suggest the right approach → outline next steps.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+              <a
+                href={plan.href}
+                className={`btn mt-6 w-full ${plan.featured ? "btn-primary" : "btn-secondary"}`}
+              >
+                {plan.cta} <ArrowRight className="h-4 w-4" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,161 +1,73 @@
-"use client";
-
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus, ArrowRight } from "lucide-react";
-
-const primaryFAQs = [
-    {
-        question: "Who do you typically work with?",
-        answer: "We work with product teams, founders, and companies looking to take ideas, MVPs, or systems to production with clear ownership."
-    },
-    {
-        question: "How do projects usually start?",
-        answer: "We start with a short conversation to understand intent and scope, then suggest the right next step."
-    },
-    {
-        question: "Who owns the code and IP?",
-        answer: "You do. All code and assets are fully owned by you upon delivery."
-    },
-    {
-        question: "How is pricing decided?",
-        answer: "Pricing is based on scope and engagement type. Final costs are confirmed after a short scope discussion."
-    }
-];
-
-const secondaryFAQs = [
-    {
-        question: "Do you work with early-stage ideas or only existing products?",
-        answer: "Both. We take concepts from intent to production, regardless of the current stage."
-    },
-    {
-        question: "Are you an agency or a staffing company?",
-        answer: "Neither. We partner with teams to own execution end-to-end, rather than just providing people or hours."
-    },
-    {
-        question: "How do you handle changing requirements?",
-        answer: "Scope is defined upfront. Any changes are handled transparently through re-scoping or phased delivery."
-    },
-    {
-        question: "How involved do we need to be during execution?",
-        answer: "As involved as you prefer. We handle execution while keeping you informed through regular updates."
-    },
-    {
-        question: "How do you ensure production-level quality?",
-        answer: "Quality checks and edge-case handling are built into our delivery process from the start."
-    },
-    {
-        question: "Do you sign NDAs?",
-        answer: "Yes. NDAs are available for sensitive or early-stage ideas."
-    },
-    {
-        question: "Do you offer fixed pricing or hourly models?",
-        answer: "We offer fixed-scope delivery and hourly exploration depending on the engagement."
-    },
-    {
-        question: "Do you provide ongoing support or continued development after delivery?",
-        answer: "Yes. Many teams continue working with us as their product or systems evolve."
-    },
-    {
-        question: "Are there any hidden costs?",
-        answer: "No. All costs are discussed and agreed upon before work begins."
-    }
+const faqs = [
+  {
+    question: "Is this only for AI apps?",
+    answer:
+      "It is built mainly for AI-built apps and SaaS prototypes, especially products created quickly with AI coding tools. Many checks also apply to normal web apps.",
+  },
+  {
+    question: "Do you build the app from scratch?",
+    answer:
+      "The main focus is launch readiness, hardening, and production systems. Custom builds are considered only when the scope is clear.",
+  },
+  {
+    question: "Do I need to share my code?",
+    answer:
+      "For the checklist and Production Kit, no. For a Risk Report or Rescue Sprint, you may share repo access, a zip, architecture notes, or a structured onboarding form.",
+  },
+  {
+    question: "Can non-technical founders use this?",
+    answer:
+      "Yes. The checklist and reports are written to be founder-friendly. The Production Kit includes technical templates for your developer or AI coding tool to apply.",
+  },
+  {
+    question: "Which stacks do you support?",
+    answer:
+      "Common stacks include Next.js, Node.js, Python, Django, FastAPI, Supabase, Firebase, Postgres, MySQL, Stripe, Razorpay, OpenAI, Anthropic, Gemini, and similar systems.",
+  },
+  {
+    question: "Is this a security audit?",
+    answer:
+      "It is a production-readiness audit, not a formal compliance/security certification. It focuses on practical launch risks: data access, payments, APIs, LLM costs, reliability, deployment, and observability.",
+  },
+  {
+    question: "How fast can I get a report?",
+    answer: "Reports are delivered within 48-72 hours.",
+  },
+  {
+    question: "What happens after the report?",
+    answer:
+      "You get a prioritized fix roadmap. You can fix it yourself, use the Production Kit, or apply for a limited Rescue Sprint.",
+  },
 ];
 
 export default function FAQ() {
-    const [openIndex, setOpenIndex] = useState<string | null>(null);
-    const [showAll, setShowAll] = useState(false);
+  return (
+    <section id="faq" className="section-tight border-y border-[var(--border-soft)] bg-[var(--bg-secondary)]">
+      <div className="container">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <h2>FAQ</h2>
+            <p className="lead mt-5">
+              Clear answers before you share code, buy a kit, or request a report.
+            </p>
+          </div>
 
-    const toggleFAQ = (index: string) => {
-        setOpenIndex(openIndex === index ? null : index);
-    };
-
-    const FAQItem = ({ item, index, prefix }: { item: { question: string, answer: string }, index: number, prefix: string }) => {
-        const uniqueId = `${prefix}-${index}`;
-        const isOpen = openIndex === uniqueId;
-
-        return (
-            <div
-                className="border border-[var(--border-soft)] rounded-2xl bg-[var(--surface)] overflow-hidden transition-colors"
-            >
-                <button
-                    onClick={() => toggleFAQ(uniqueId)}
-                    className="w-full flex items-center justify-between p-5 text-left focus:outline-none"
-                    aria-expanded={isOpen}
-                >
-                    <span className="font-semibold text-[var(--text-primary)] pr-4">
-                        {item.question}
-                    </span>
-                    <span className="text-[var(--text-muted)] flex-shrink-0">
-                        {isOpen ? (
-                            <Minus className="w-5 h-5" />
-                        ) : (
-                            <Plus className="w-5 h-5" />
-                        )}
-                    </span>
-                </button>
-                <AnimatePresence>
-                    {isOpen && (
-                        <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2, ease: "easeInOut" }}
-                        >
-                            <div className="p-5 pt-0 text-[var(--text-secondary)] leading-relaxed border-t border-transparent">
-                                {item.answer}
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
-        );
-    };
-
-    return (
-        <section id="faq" className="section">
-            <div className="container max-w-3xl">
-                <div className="text-center mb-12">
-                    <h2 className="mb-4">
-                        Questions teams usually ask
-                    </h2>
-                    <p className="text-[var(--text-secondary)]">
-                        Most teams only need a quick conversation to get clarity.
-                    </p>
+          <div className="grid gap-3">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="card group p-0">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold">
+                  <span>{faq.question}</span>
+                  <span className="mono text-[var(--accent)] group-open:hidden">+</span>
+                  <span className="mono hidden text-[var(--accent)] group-open:inline">-</span>
+                </summary>
+                <div className="border-t border-[var(--border-soft)] px-5 pb-5 pt-4 text-sm leading-7 text-[var(--text-secondary)]">
+                  {faq.answer}
                 </div>
-
-                <div className="space-y-4">
-                    {primaryFAQs.map((item, index) => (
-                        <FAQItem key={index} item={item} index={index} prefix="primary" />
-                    ))}
-
-                    <AnimatePresence>
-                        {showAll && (
-                            <motion.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.2, ease: "easeInOut" }}
-                            >
-                                <div className="space-y-4 pt-4">
-                                    {secondaryFAQs.map((item, index) => (
-                                        <FAQItem key={index} item={item} index={index} prefix="secondary" />
-                                    ))}
-                                </div>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-
-                    <div className="text-center pt-8">
-                        <button
-                            onClick={() => setShowAll(!showAll)}
-                            className="btn btn-secondary"
-                        >
-                            {showAll ? "View fewer questions" : "View all questions"} <ArrowRight className={`w-4 h-4 transition-transform duration-300 ${showAll ? "-rotate-90" : "rotate-0"}`} />
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

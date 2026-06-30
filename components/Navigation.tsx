@@ -1,124 +1,127 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const navLinks = [
-    { href: "#who-we-help", label: "Who We Help" },
-    { href: "#how-it-works", label: "How It Works" },
-    { href: "#why", label: "Why Teams Trust Us" },
-    { href: "#pricing", label: "Pricing" },
-    { href: "#faq", label: "FAQs" },
+  { href: "#checklist", label: "Launch Checklist" },
+  { href: "#risk-report", label: "Risk Report" },
+  { href: "#production-kit", label: "Production Kit" },
+  { href: "#rescue-sprint", label: "Rescue Sprint" },
+  { href: "#resources", label: "Resources" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
 ];
 
-interface NavigationProps {
-    onBookCall: () => void;
-    onApplyTalent: () => void;
-}
+export default function Navigation() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-export default function Navigation({ onBookCall, onApplyTalent }: NavigationProps) {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
+  return (
+    <header className={`nav ${isScrolled ? "scrolled" : ""}`}>
+      <div className="container">
+        <div className="flex min-h-[var(--nav-height)] items-center justify-between gap-4">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+            <span className="relative block h-9 w-9">
+              <Image
+                src="/logo.png"
+                alt="Charcoal Labs logo"
+                fill
+                sizes="36px"
+                className="object-contain"
+                priority
+              />
+            </span>
+            <span className="text-base font-black text-[var(--text-primary)] md:text-lg">
+              Charcoal Labs
+            </span>
+          </Link>
 
-    return (
-        <header className={`nav ${isScrolled ? "scrolled" : ""}`}>
-            <div className="container">
-                <div className="flex items-center justify-between">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2.5">
-                        <div className="relative w-8 h-8">
-                            <Image
-                                src="/logo.png"
-                                alt="Charcoal Labs Logo"
-                                fill
-                                className="object-contain"
-                            />
-                        </div>
-                        <span className="text-lg font-bold text-[var(--text-primary)] tracking-tight italic">Charcoal Labs</span>
-                    </Link>
+          <nav className="hidden items-center gap-3 xl:flex" aria-label="Primary">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="whitespace-nowrap text-xs font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
-                    {/* Desktop Nav */}
-                    <nav className="hidden md:flex items-center gap-8">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors text-sm font-medium"
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-                    </nav>
+          <div className="hidden shrink-0 items-center gap-2 sm:flex">
+            <a href="#risk-report" className="btn btn-secondary hidden 2xl:inline-flex">
+              Run Audit
+            </a>
+            <a href="#lead-magnet" className="btn btn-primary">
+              Get Checklist
+            </a>
+          </div>
 
-                    {/* CTAs */}
-                    <div className="hidden md:flex items-center gap-3">
-                        <button onClick={onApplyTalent} className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors px-3 py-2">
-                            For Talent
-                        </button>
-                        <button onClick={onBookCall} className="btn btn-pink">
-                            Book a Call
-                        </button>
-                    </div>
+          <button
+            type="button"
+            className="btn btn-secondary sm:hidden"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+            aria-expanded={isMobileMenuOpen}
+            aria-label="Toggle navigation menu"
+          >
+            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
 
-                    {/* Mobile Menu Toggle */}
-                    <button
-                        className="md:hidden text-[var(--text-primary)] p-1"
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    >
-                        {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                    </button>
-                </div>
+          <button
+            type="button"
+            className="btn btn-secondary hidden sm:inline-flex xl:hidden"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+            aria-expanded={isMobileMenuOpen}
+          >
+            Menu {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      {isMobileMenuOpen ? (
+        <div className="border-t border-[var(--border-soft)] bg-[rgba(7,8,6,0.96)] xl:hidden">
+          <nav className="container py-5" aria-label="Mobile primary">
+            <div className="grid gap-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-lg px-2 py-3 text-base font-semibold text-[var(--text-secondary)] hover:bg-white/5 hover:text-[var(--text-primary)]"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
-
-            {/* Mobile Menu */}
-            <AnimatePresence>
-                {isMobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-[var(--bg-primary)] border-b border-[var(--border-soft)] overflow-hidden"
-                    >
-                        <nav className="px-4 py-6 flex flex-col gap-4">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    className="text-lg font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] py-2 border-b border-[var(--border-soft)]"
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                            <div className="flex flex-col gap-3 mt-4">
-                                <button
-                                    onClick={() => { onApplyTalent(); setIsMobileMenuOpen(false); }}
-                                    className="btn btn-secondary w-full justify-center"
-                                >
-                                    For Talent
-                                </button>
-                                <button
-                                    onClick={() => { onBookCall(); setIsMobileMenuOpen(false); }}
-                                    className="btn btn-pink w-full justify-center"
-                                >
-                                    Book a Call
-                                </button>
-                            </div>
-                        </nav>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </header>
-    );
+            <div className="mt-5 grid gap-3">
+              <a
+                href="#lead-magnet"
+                className="btn btn-primary w-full"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Get the Free Launch Checklist
+              </a>
+              <a
+                href="#risk-report"
+                className="btn btn-secondary w-full"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Run a Production Readiness Audit
+              </a>
+            </div>
+          </nav>
+        </div>
+      ) : null}
+    </header>
+  );
 }
