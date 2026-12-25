@@ -6,7 +6,7 @@ type ServicePageProps = {
   title: string;
   introduction: string;
   sections: { heading: string; paragraphs?: string[]; items?: string[] }[];
-  related: { href: string; label: string };
+  related: { href: string; label: string }[];
 };
 
 export default function ServicePage({ title, introduction, sections, related }: ServicePageProps) {
@@ -35,7 +35,9 @@ export default function ServicePage({ title, introduction, sections, related }: 
           ))}
           <div className="mt-12 flex flex-wrap items-center gap-6">
             <a href={bookingUrl} className="btn btn-primary">Book a strategy call</a>
-            <Link href={related.href} className="underline">{related.label}</Link>
+            {related.map(({ href, label }) => (
+              <Link href={href} key={href} className="underline">{label}</Link>
+            ))}
           </div>
         </article>
       </main>

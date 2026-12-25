@@ -4,6 +4,7 @@ export const siteUrl = "https://www.charcoallabs.com";
 export const bookingUrl = "https://calendar.app.google/2Q9w7NuDhySy6LHA9";
 export const mvpPath = "/mvp-development";
 export const automationPath = "/business-process-automation";
+export const approvalGuidePath = "/replace-spreadsheet-approvals";
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   return {

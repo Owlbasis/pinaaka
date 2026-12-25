@@ -1,0 +1,5 @@
+Workflow step,Owner,Required inputs,Routing rule,Outcome,Exception to test
+Submit,Requester,"Vendor; amount; budget owner; business reason; quote",Send to assigned budget owner,Pending budget approval,Missing supporting quote
+Review budget,Budget owner,"Request ID; vendor; amount; quote",Escalate when policy requires additional approval,Approved or returned or rejected,Budget owner unavailable
+Review exception,Second approver,"Request ID; first decision; reason for escalation",Assign designated backup if reviewer is away,Approved or returned or rejected,Amount changes after first decision
+Close,Finance,"Request ID; final decision; purchase reference",Link reference to approved record,Closed,Duplicate purchase reference
