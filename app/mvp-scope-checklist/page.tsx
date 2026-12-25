@@ -1,6 +1,7 @@
+import BookingLink from "@/components/BookingLink";
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
-import { bookingUrl, mvpChecklistPath, mvpPath, myGlimpsePath, pageMetadata } from "../site";
+import { mvpChecklistPath, mvpPath, myGlimpsePath, pageMetadata } from "../site";
 
 export const metadata = pageMetadata(
   "MVP Scope Checklist and One-Page Brief | Charcoal Labs",
@@ -55,7 +56,7 @@ export default function MvpScopeChecklistPage() {
           <section>
             <h2 className="mb-4 text-2xl font-bold">Turn the brief into a development scope</h2>
             <p className="mb-5">Bring the brief, your target deadline, and any data or tools the pilot must use. We can use them to discuss the first release and the work you can defer.</p>
-            <a href={bookingUrl} className="btn btn-primary">Discuss your MVP scope</a>
+            <BookingLink className="btn btn-primary">Discuss your MVP scope</BookingLink>
           </section>
         </article>
       </main>

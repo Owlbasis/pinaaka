@@ -1,7 +1,8 @@
+import BookingLink from "@/components/BookingLink";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
-import { bookingUrl, mvpChecklistPath, mvpPath, myGlimpsePath, pageMetadata } from "../../site";
+import { mvpChecklistPath, mvpPath, myGlimpsePath, pageMetadata } from "../../site";
 
 const productUrl = "https://www.myglimpse.io/";
 const editorImage = {
@@ -82,7 +83,7 @@ export default function MyGlimpseCaseStudyPage() {
             <p>Glimpse is available as a live product. Users can capture a screen recording, finish it in the web editor, and share a viewer link from the same project.</p>
             <div className="mt-6 flex flex-wrap items-center gap-6">
               <a href={productUrl} className="btn btn-secondary">Visit MyGlimpse</a>
-              <a href={bookingUrl} className="btn btn-primary">Discuss your product</a>
+              <BookingLink className="btn btn-primary">Discuss your product</BookingLink>
               <Link href={mvpChecklistPath} className="underline">Use the MVP scope checklist</Link>
             </div>
           </section>

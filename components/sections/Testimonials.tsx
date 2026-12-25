@@ -1,13 +1,7 @@
-"use client";
-
-import { motion, useInView, type Variants } from "framer-motion";
-import { useRef } from "react";
 import { Quote, ArrowRight, Linkedin } from "lucide-react";
 import Image from "next/image";
 
-interface TestimonialsProps {
-    onBookCall: () => void;
-}
+import BookingLink from "@/components/BookingLink";
 
 const testimonials = [
     {
@@ -36,7 +30,7 @@ const testimonials = [
     },
 ];
 
-export default function Testimonials({ onBookCall }: TestimonialsProps) {
+export default function Testimonials() {
     return (
         <section className="section">
             <div className="container">
@@ -108,12 +102,11 @@ export default function Testimonials({ onBookCall }: TestimonialsProps) {
                         <p className="text-lg text-[var(--text-primary)] font-medium mb-6">
                             Different industries. Same experience: clarity, ownership, and delivery.
                         </p>
-                        <button
-                            onClick={onBookCall}
+                        <BookingLink target="_blank" rel="noopener noreferrer"
                             className="btn btn-secondary"
                         >
                             Something in mind? Let&apos;s make it real. <ArrowRight className="w-5 h-5" />
-                        </button>
+                        </BookingLink>
                     </div>
                 </div>
             </div>
