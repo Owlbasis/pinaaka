@@ -1,19 +1,22 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { automationPath, mvpPath } from "@/app/site";
 import { Building2, Lightbulb } from "lucide-react";
 
 const audiences = [
     {
         icon: Building2,
-        title: "Already running a business?",
-        description: "If your business runs on manual processes, spreadsheets, or WhatsApp and you want systems, automation, or AI that actually helps, we digitise and streamline how things work. So your operations feel simpler, not heavier.",
+        title: "Business process automation",
+        href: automationPath,
+        description: "Turn spreadsheet trackers, chat-based approvals, and repetitive data entry into a workflow your team can run and track.",
         color: "bg-[#F9A8D4]" // Pink
     },
     {
         icon: Lightbulb,
-        title: "Starting from an idea or early MVP?",
-        description: "If you have an idea, early MVP, or concept you want built properly without managing tech or execution, we take it from intent to production. So you can focus on the idea, not managing execution.",
+        title: "MVP development for startups",
+        href: mvpPath,
+        description: "Define a first release around one customer problem, build the essential features, and get it in front of real users.",
         color: "bg-[#6EE7B7]" // Mint
     }
 ];
@@ -23,16 +26,13 @@ export default function WhoWeHelp() {
         <section id="who-we-help" className="section">
             <div className="container">
                 <div className="text-center mb-12">
-                    <h2 className="text-3xl md:text-4xl font-bold mb-4">Who we help</h2>
-                    <p className="text-[var(--text-secondary)] text-lg">
-                        People usually come to us in one of these situations.
-                    </p>
+                    <h2 className="text-3xl md:text-4xl font-bold mb-4">Software development services</h2>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                    {audiences.map((item, index) => (
+                    {audiences.map((item) => (
                         <div
-                            key={index}
+                            key={item.href}
                             className={`${item.color} rounded-2xl p-8 transition-all duration-300 hover:scale-[1.02]`}
                         >
                             <div className="w-12 h-12 rounded-xl bg-white/30 backdrop-blur-sm flex items-center justify-center mb-4">
@@ -42,6 +42,9 @@ export default function WhoWeHelp() {
                             <p className="text-[var(--text-primary)]/80 leading-relaxed">
                                 {item.description}
                             </p>
+                            <Link href={item.href} className="mt-4 inline-block font-semibold text-[var(--text-primary)] underline">
+                                Explore {item.title.toLowerCase()}
+                            </Link>
                         </div>
                     ))}
                 </div>

@@ -1,55 +1,24 @@
-"use client";
+import { pageMetadata, siteUrl } from "./site";
+import Home from "@/components/Home";
 
-import { useState } from "react";
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/sections/Hero";
-import WhoWeHelp from "@/components/sections/WhoWeHelp";
-import WhyThisWorks from "@/components/sections/WhyThisWorks";
-import HowItWorks from "@/components/sections/HowItWorks";
-import Testimonials from "@/components/sections/Testimonials";
-import FAQ from "@/components/sections/FAQ";
-import Pricing from "@/components/sections/Pricing";
-import Footer from "@/components/sections/Footer";
-import CalendarModal from "@/components/CalendarModal";
+export const metadata = pageMetadata(
+  "MVP Development & Business Process Automation | Charcoal Labs",
+  "Charcoal Labs builds startup MVPs and replaces manual business workflows with custom software. Get help scoping, building, launching, and handing over your project.",
+  "/",
+);
 
-// Google Form for Talent Applications
-const TALENT_FORM_URL = "https://forms.gle/BgGQK3o2tJCiJosx9";
-const CALENDAR_URL = "https://calendar.app.google/2Q9w7NuDhySy6LHA9";
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Charcoal Labs",
+  url: `${siteUrl}/`,
+};
 
-export default function Home() {
-  const [showCalendar, setShowCalendar] = useState(false);
-
-  const openTalentForm = () => {
-    window.open(TALENT_FORM_URL, "_blank", "noopener,noreferrer");
-  };
-
-  const openCalendar = () => {
-    window.open(CALENDAR_URL, "_blank", "noopener,noreferrer");
-  };
-
+export default function HomePage() {
   return (
-    <main className="relative">
-      <Navigation
-        onBookCall={openCalendar}
-        onApplyTalent={openTalentForm}
-      />
-      <Hero
-        onBookCall={openCalendar}
-        onApplyTalent={openTalentForm}
-      />
-      <div className="section-divider" />
-      <WhoWeHelp />
-      <HowItWorks />
-      <div className="section-divider" />
-      <WhyThisWorks />
-      <Testimonials onBookCall={openCalendar} />
-      <div className="section-divider" />
-      <FAQ />
-      <Pricing onBookCall={openCalendar} />
-      <Footer />
-
-      {/* Global Modals */}
-      {showCalendar && <CalendarModal onClose={() => setShowCalendar(false)} />}
-    </main>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
+      <Home />
+    </>
   );
 }

@@ -65,7 +65,7 @@ export default function Testimonials({ onBookCall }: TestimonialsProps) {
                             >
                                 <Quote className="w-8 h-8 text-[var(--text-primary)]/20 mb-6" />
                                 <p className="text-[var(--text-primary)]/80 mb-8 flex-grow leading-relaxed">
-                                    "{testimonial.quote}"
+                                    &quot;{testimonial.quote}&quot;
                                 </p>
                                 <div className="flex items-center gap-4">
                                     {testimonial.image ? (
@@ -112,7 +112,7 @@ export default function Testimonials({ onBookCall }: TestimonialsProps) {
                             onClick={onBookCall}
                             className="btn btn-secondary"
                         >
-                            Something in mind? Let's make it real. <ArrowRight className="w-5 h-5" />
+                            Something in mind? Let&apos;s make it real. <ArrowRight className="w-5 h-5" />
                         </button>
                     </div>
                 </div>

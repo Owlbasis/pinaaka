@@ -64,7 +64,7 @@ export default function Pricing({ onBookCall }: PricingProps) {
                 <div className="text-center">
                     <div className="mb-8">
                         <p className="text-xl text-[var(--text-primary)] font-medium mb-2">
-                            You don't need to choose this now.
+                            You don&apos;t need to choose this now.
                         </p>
                         <p className="text-[var(--text-secondary)]">
                             Most teams figure this out in a short conversation.
@@ -79,7 +79,7 @@ export default function Pricing({ onBookCall }: PricingProps) {
                             Book a Strategy Call <ArrowRight className="w-5 h-5" />
                         </button>
                         <p className="text-xs text-[var(--text-muted)]">
-                            What we'll do: understand your intent → suggest the right approach → outline next steps.
+                            What we&apos;ll do: understand your intent → suggest the right approach → outline next steps.
                         </p>
                     </div>
                 </div>
