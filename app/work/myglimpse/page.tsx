@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/sections/Footer";
-import { bookingUrl, mvpPath, myGlimpsePath, pageMetadata } from "../../site";
+import { bookingUrl, mvpChecklistPath, mvpPath, myGlimpsePath, pageMetadata } from "../../site";
 
 const productUrl = "https://www.myglimpse.io/";
 const editorImage = {
@@ -83,6 +83,7 @@ export default function MyGlimpseCaseStudyPage() {
             <div className="mt-6 flex flex-wrap items-center gap-6">
               <a href={productUrl} className="btn btn-secondary">Visit MyGlimpse</a>
               <a href={bookingUrl} className="btn btn-primary">Discuss your product</a>
+              <Link href={mvpChecklistPath} className="underline">Use the MVP scope checklist</Link>
             </div>
           </section>
         </article>

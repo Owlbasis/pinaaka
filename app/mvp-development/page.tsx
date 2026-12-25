@@ -1,5 +1,5 @@
 import ServicePage from "@/components/ServicePage";
-import { automationPath, mvpPath, myGlimpsePath, pageMetadata } from "../site";
+import { automationPath, mvpChecklistPath, mvpPath, myGlimpsePath, pageMetadata } from "../site";
 
 export const metadata = pageMetadata(
   "MVP Development Services for Startups | Charcoal Labs",
@@ -46,6 +46,7 @@ export default function MvpDevelopmentPage() {
         },
       ]}
       related={[
+        { href: mvpChecklistPath, label: "Use the MVP scope checklist" },
         { href: myGlimpsePath, label: "Read the MyGlimpse case study" },
         { href: automationPath, label: "Explore business process automation" },
       ]}
