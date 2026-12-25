@@ -1,12 +1,6 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { automationPath, mvpPath, siteUrl } from "./site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [
-        {
-            url: 'https://www.charcoallabs.com',
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 1,
-        },
-    ]
+  return ["/", mvpPath, automationPath].map((path) => ({ url: `${siteUrl}${path}` }));
 }

@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+
+export const siteUrl = "https://www.charcoallabs.com";
+export const bookingUrl = "https://calendar.app.google/2Q9w7NuDhySy6LHA9";
+export const mvpPath = "/mvp-development";
+export const automationPath = "/business-process-automation";
+
+export function pageMetadata(title: string, description: string, path: string): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: "Charcoal Labs",
+      type: "website",
+      images: [{ url: "/logo.png", width: 443, height: 321, alt: "Charcoal Labs" }],
+    },
+    twitter: { card: "summary", title, description, images: ["/logo.png"] },
+  };
+}
