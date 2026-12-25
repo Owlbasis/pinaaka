@@ -12,8 +12,8 @@ const editorImage = {
   alt: "Glimpse video editor showing a recording preview, cursor controls, and a transcript",
 };
 const metadataBase = pageMetadata(
-  "MyGlimpse Case Study: Screen Recording SaaS | Charcoal Labs",
-  "How Charcoal Labs built the frontend and backend for MyGlimpse, a SaaS product for screen recording, browser-based video editing, and sharing.",
+  "MyGlimpse Case Study: From Idea to Launch | Charcoal Labs",
+  "How Charcoal Labs took MyGlimpse from idea to launch, bringing screen recording, video editing, and sharing into one product.",
   myGlimpsePath,
 );
 
@@ -35,11 +35,10 @@ export default function MyGlimpseCaseStudyPage() {
           </nav>
           <header>
             <p className="mb-3 font-semibold">Product development case study</p>
-            <h1 className="mb-6">Building MyGlimpse, a screen recording and video editing SaaS</h1>
+            <h1 className="mb-6">MyGlimpse, from idea to launch</h1>
             <p className="text-xl text-[var(--text-secondary)]">
-              Charcoal Labs built the frontend and backend for Glimpse. Teams can record a
-              walkthrough, edit it in their browser, and send a link for viewers to watch and
-              respond.
+              We took MyGlimpse from idea to launch. It gives teams one place to record a
+              walkthrough, clean it up, and share it with customers or colleagues.
             </p>
           </header>
 
@@ -59,28 +58,28 @@ export default function MyGlimpseCaseStudyPage() {
 
           <section>
             <h2 className="mb-4 text-2xl font-bold md:text-3xl">The problem</h2>
-            <p>Teams use screen recordings for product demos, support walkthroughs, and project updates. Getting a useful video to a viewer can mean switching between a recorder, a video editor, and a hosting tool. Feedback then arrives separately from the part of the video it refers to. Glimpse brings that workflow into one product.</p>
+            <p>Teams use screen recordings for product demos, support walkthroughs, and project updates. Making one of those videos can mean recording in one app, cleaning it up in another, and uploading it somewhere people can watch. Feedback often comes back in a separate thread.</p>
           </section>
 
           <section>
             <h2 className="mb-4 text-2xl font-bold md:text-3xl">What Charcoal Labs built</h2>
             <ul className="list-disc space-y-3 pl-6">
-              <li><strong>Capture.</strong> Users can record screen and camera in the browser. The optional desktop recorder captures cursor movement separately so the editor can use click positions to suggest zooms.</li>
-              <li><strong>Editing.</strong> The web editor lets users reorder clips, cut pauses, adjust cursor effects, add captions, and change the layout before exporting.</li>
-              <li><strong>Projects and media.</strong> The backend supports accounts, video projects, and media uploads so recordings can be opened again for additional editing and sharing.</li>
-              <li><strong>Sharing and feedback.</strong> A share link opens a viewer that supports access settings, playback, and comments tied to moments in the video.</li>
+              <li><strong>Capture.</strong> Record your screen and camera in the browser. The desktop app can also suggest zooms based on where you clicked.</li>
+              <li><strong>Editing.</strong> Cut pauses, rearrange clips, and add captions in the browser before sharing or downloading the video.</li>
+              <li><strong>Projects and media.</strong> Save recordings as projects and return to them when you need to make changes.</li>
+              <li><strong>Sharing and feedback.</strong> Share a link, choose who can watch, and let viewers leave comments at the moment they want to discuss.</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="mb-4 text-2xl font-bold md:text-3xl">The engineering challenge</h2>
-            <p>A desktop recording carries both the video and timing data for cursor movement. Edits such as cutting a pause change when an event appears in the finished project. The editor and export use the same project timeline so timing-sensitive effects can stay aligned with the edited footage.</p>
-            <p className="mt-4">Desktop uploads can also finish at different times. The editor can open while recordings are still uploading, show which clips are ready, and let users play a ready clip while other clips finish.</p>
+            <h2 className="mb-4 text-2xl font-bold md:text-3xl">The details that make editing easier</h2>
+            <p>When you cut a pause, the zooms still need to land on the right clicks. We made those effects follow the edited footage so they stay in place in the preview and the downloaded video.</p>
+            <p className="mt-4">After a desktop recording, you can open the editor while the files upload and start watching the clips that are ready.</p>
           </section>
 
           <section>
             <h2 className="mb-4 text-2xl font-bold md:text-3xl">The result</h2>
-            <p>Glimpse is available as a live product. Users can capture a screen recording, finish it in the web editor, and share a viewer link from the same project.</p>
+            <p>MyGlimpse is live. A support team can record an answer, trim the rough parts, add captions, and send one link to a customer.</p>
             <div className="mt-6 flex flex-wrap items-center gap-6">
               <a href={productUrl} className="btn btn-secondary">Visit MyGlimpse</a>
               <BookingLink className="btn btn-primary">Discuss your product</BookingLink>

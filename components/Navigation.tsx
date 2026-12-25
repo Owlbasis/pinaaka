@@ -5,13 +5,13 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { automationPath, mvpPath, myGlimpsePath, talentFormUrl } from "@/app/site";
+import { automationPath, mvpPath, talentFormUrl } from "@/app/site";
 import BookingLink from "@/components/BookingLink";
 
 const navLinks = [
     { href: mvpPath, label: "MVP Development" },
     { href: automationPath, label: "Business Automation" },
-    { href: myGlimpsePath, label: "Our Work" },
+    { href: "/#our-work", label: "Our Work" },
     { href: "/#pricing", label: "Pricing" },
     { href: "/#faq", label: "FAQs" },
 ];
