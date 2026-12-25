@@ -1,5 +1,6 @@
+import BookingLink from "./BookingLink";
 import Link from "next/link";
-import { bookingUrl } from "@/app/site";
+
 import Footer from "./sections/Footer";
 
 type ServicePageProps = {
@@ -19,7 +20,7 @@ export default function ServicePage({ title, introduction, sections, related }: 
           </nav>
           <h1 className="mb-6">{title}</h1>
           <p className="mb-8 text-xl text-[var(--text-secondary)]">{introduction}</p>
-          <a href={bookingUrl} className="btn btn-primary">Book a strategy call</a>
+          <BookingLink className="btn btn-primary">Book a strategy call</BookingLink>
           {sections.map(({ heading, paragraphs, items }) => (
             <section key={heading} className="mt-12">
               <h2 className="mb-4 text-2xl font-bold md:text-3xl">{heading}</h2>
@@ -34,7 +35,7 @@ export default function ServicePage({ title, introduction, sections, related }: 
             </section>
           ))}
           <div className="mt-12 flex flex-wrap items-center gap-6">
-            <a href={bookingUrl} className="btn btn-primary">Book a strategy call</a>
+            <BookingLink className="btn btn-primary">Book a strategy call</BookingLink>
             {related.map(({ href, label }) => (
               <Link href={href} key={href} className="underline">{label}</Link>
             ))}

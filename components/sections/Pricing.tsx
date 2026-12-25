@@ -1,14 +1,8 @@
-"use client";
-
-import { motion, useInView, type Variants } from "framer-motion";
-import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
 
-interface PricingProps {
-    onBookCall?: () => void;
-}
+import BookingLink from "@/components/BookingLink";
 
-export default function Pricing({ onBookCall }: PricingProps) {
+export default function Pricing() {
     const engagementPaths = [
         {
             title: "When things aren't fully clear yet",
@@ -72,12 +66,11 @@ export default function Pricing({ onBookCall }: PricingProps) {
                     </div>
 
                     <div className="flex flex-col items-center gap-4">
-                        <button
-                            onClick={onBookCall}
+                        <BookingLink target="_blank" rel="noopener noreferrer"
                             className="btn btn-primary"
                         >
                             Book a Strategy Call <ArrowRight className="w-5 h-5" />
-                        </button>
+                        </BookingLink>
                         <p className="text-xs text-[var(--text-muted)]">
                             What we&apos;ll do: understand your intent → suggest the right approach → outline next steps.
                         </p>

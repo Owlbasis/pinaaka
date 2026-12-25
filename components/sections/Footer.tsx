@@ -1,13 +1,12 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
+import { automationPath, mvpPath, myGlimpsePath } from "@/app/site";
 
 export default function Footer() {
     return (
         <footer className="bg-[#A7D7C5] py-12">
             <div className="container">
-                <div className="flex flex-col md:flex-row items-start justify-between gap-8">
+                <div className="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-4">
                     {/* Logo & Description */}
                     <div className="flex flex-col items-start gap-4">
                         <Link href="/" className="flex items-center gap-2">
@@ -25,6 +24,13 @@ export default function Footer() {
                             An IIT Alumni Initiative
                         </span>
                     </div>
+
+                    <nav className="flex flex-col gap-2" aria-label="Services and work">
+                        <h2 className="mb-2 text-sm font-bold uppercase tracking-wider">Services and work</h2>
+                        <Link href={mvpPath} className="underline">MVP development</Link>
+                        <Link href={automationPath} className="underline">Business process automation</Link>
+                        <Link href={myGlimpsePath} className="underline">MyGlimpse case study</Link>
+                    </nav>
 
                     {/* Connect Links */}
                     <div className="flex flex-col gap-2">

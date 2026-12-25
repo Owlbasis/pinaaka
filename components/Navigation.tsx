@@ -5,21 +5,18 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { automationPath, mvpPath, myGlimpsePath, talentFormUrl } from "@/app/site";
+import BookingLink from "@/components/BookingLink";
 
 const navLinks = [
-    { href: "#who-we-help", label: "Who We Help" },
-    { href: "#how-it-works", label: "How It Works" },
-    { href: "#why", label: "Why Teams Trust Us" },
-    { href: "#pricing", label: "Pricing" },
-    { href: "#faq", label: "FAQs" },
+    { href: mvpPath, label: "MVP Development" },
+    { href: automationPath, label: "Business Automation" },
+    { href: myGlimpsePath, label: "Our Work" },
+    { href: "/#pricing", label: "Pricing" },
+    { href: "/#faq", label: "FAQs" },
 ];
 
-interface NavigationProps {
-    onBookCall: () => void;
-    onApplyTalent: () => void;
-}
-
-export default function Navigation({ onBookCall, onApplyTalent }: NavigationProps) {
+export default function Navigation() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -49,7 +46,7 @@ export default function Navigation({ onBookCall, onApplyTalent }: NavigationProp
                     </Link>
 
                     {/* Desktop Nav */}
-                    <nav className="hidden md:flex items-center gap-8">
+                    <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5">
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
@@ -62,18 +59,22 @@ export default function Navigation({ onBookCall, onApplyTalent }: NavigationProp
                     </nav>
 
                     {/* CTAs */}
-                    <div className="hidden md:flex items-center gap-3">
-                        <button onClick={onApplyTalent} className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors px-3 py-2">
+                    <div className="hidden lg:flex items-center gap-3">
+                        <a href={talentFormUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors px-3 py-2">
                             For Talent
-                        </button>
-                        <button onClick={onBookCall} className="btn btn-pink">
+                        </a>
+                        <BookingLink target="_blank" rel="noopener noreferrer" className="btn btn-pink">
                             Book a Call
-                        </button>
+                        </BookingLink>
                     </div>
 
                     {/* Mobile Menu Toggle */}
                     <button
-                        className="md:hidden text-[var(--text-primary)] p-1"
+                        className="lg:hidden text-[var(--text-primary)] p-1"
+                        type="button"
+                        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isMobileMenuOpen}
+                        aria-controls={isMobileMenuOpen ? "mobile-navigation" : undefined}
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                     >
                         {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -88,9 +89,9 @@ export default function Navigation({ onBookCall, onApplyTalent }: NavigationProp
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-[var(--bg-primary)] border-b border-[var(--border-soft)] overflow-hidden"
+                        className="lg:hidden bg-[var(--bg-primary)] border-b border-[var(--border-soft)] overflow-hidden"
                     >
-                        <nav className="px-4 py-6 flex flex-col gap-4">
+                        <nav id="mobile-navigation" aria-label="Main navigation" className="px-4 py-6 flex flex-col gap-4">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.href}
@@ -102,18 +103,18 @@ export default function Navigation({ onBookCall, onApplyTalent }: NavigationProp
                                 </Link>
                             ))}
                             <div className="flex flex-col gap-3 mt-4">
-                                <button
-                                    onClick={() => { onApplyTalent(); setIsMobileMenuOpen(false); }}
+                                <a href={talentFormUrl} target="_blank" rel="noopener noreferrer"
+                                    onClick={() => setIsMobileMenuOpen(false)}
                                     className="btn btn-secondary w-full justify-center"
                                 >
                                     For Talent
-                                </button>
-                                <button
-                                    onClick={() => { onBookCall(); setIsMobileMenuOpen(false); }}
+                                </a>
+                                <BookingLink target="_blank" rel="noopener noreferrer"
+                                    onClick={() => setIsMobileMenuOpen(false)}
                                     className="btn btn-pink w-full justify-center"
                                 >
                                     Book a Call
-                                </button>
+                                </BookingLink>
                             </div>
                         </nav>
                     </motion.div>

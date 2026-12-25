@@ -1,13 +1,9 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
 
-interface HeroProps {
-    onBookCall: () => void;
-    onApplyTalent: () => void;
-}
+import { talentFormUrl } from "@/app/site";
+import BookingLink from "@/components/BookingLink";
 
-export default function Hero({ onBookCall, onApplyTalent }: HeroProps) {
+export default function Hero() {
     return (
         <section className="relative pt-32 pb-20 md:pt-48 md:pb-32">
             <div className="container relative z-10">
@@ -25,18 +21,16 @@ export default function Hero({ onBookCall, onApplyTalent }: HeroProps) {
 
                     <div className="flex flex-col items-center gap-6">
                         <div className="flex flex-col sm:flex-row items-center gap-4">
-                            <button
-                                onClick={onBookCall}
+                            <BookingLink target="_blank" rel="noopener noreferrer"
                                 className="btn btn-primary px-8"
                             >
                                 Book a Strategy Call <ArrowRight className="w-5 h-5" />
-                            </button>
-                            <button
-                                onClick={onApplyTalent}
+                            </BookingLink>
+                            <a href={talentFormUrl} target="_blank" rel="noopener noreferrer"
                                 className="btn btn-secondary px-8"
                             >
                                 Join Talent Network
-                            </button>
+                            </a>
                         </div>
                         <p className="text-xs text-[var(--text-muted)]">
                             We’ll discuss your project, suggest an approach, and outline next steps.

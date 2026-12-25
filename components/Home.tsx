@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { bookingUrl, myGlimpsePath } from "@/app/site";
+import { myGlimpsePath } from "@/app/site";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/sections/Hero";
 import WhoWeHelp from "@/components/sections/WhoWeHelp";
@@ -12,28 +10,11 @@ import FAQ from "@/components/sections/FAQ";
 import Pricing from "@/components/sections/Pricing";
 import Footer from "@/components/sections/Footer";
 
-// Google Form for Talent Applications
-const TALENT_FORM_URL = "https://forms.gle/BgGQK3o2tJCiJosx9";
-
 export default function Home() {
-  const openTalentForm = () => {
-    window.open(TALENT_FORM_URL, "_blank", "noopener,noreferrer");
-  };
-
-  const openCalendar = () => {
-    window.open(bookingUrl, "_blank", "noopener,noreferrer");
-  };
-
   return (
     <main className="relative">
-      <Navigation
-        onBookCall={openCalendar}
-        onApplyTalent={openTalentForm}
-      />
-      <Hero
-        onBookCall={openCalendar}
-        onApplyTalent={openTalentForm}
-      />
+      <Navigation />
+      <Hero />
       <div className="section-divider" />
       <WhoWeHelp />
       <section className="section">
@@ -49,10 +30,10 @@ export default function Home() {
       <HowItWorks />
       <div className="section-divider" />
       <WhyThisWorks />
-      <Testimonials onBookCall={openCalendar} />
+      <Testimonials />
       <div className="section-divider" />
       <FAQ />
-      <Pricing onBookCall={openCalendar} />
+      <Pricing />
       <Footer />
 
     </main>
