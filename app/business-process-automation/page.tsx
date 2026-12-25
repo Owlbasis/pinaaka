@@ -1,5 +1,5 @@
 import ServicePage from "@/components/ServicePage";
-import { automationPath, mvpPath, pageMetadata } from "../site";
+import { approvalGuidePath, automationPath, mvpPath, pageMetadata } from "../site";
 
 export const metadata = pageMetadata(
   "Business Process Automation Services | Charcoal Labs",
@@ -39,7 +39,10 @@ export default function BusinessProcessAutomationPage() {
           ],
         },
       ]}
-      related={{ href: mvpPath, label: "Explore MVP development for startups" }}
+      related={[
+        { href: approvalGuidePath, label: "Guide to replacing spreadsheet approvals" },
+        { href: mvpPath, label: "Explore MVP development for startups" },
+      ]}
     />
   );
 }

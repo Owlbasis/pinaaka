@@ -45,7 +45,7 @@ export default function MvpDevelopmentPage() {
           ],
         },
       ]}
-      related={{ href: automationPath, label: "Explore business process automation" }}
+      related={[{ href: automationPath, label: "Explore business process automation" }]}
     />
   );
 }
