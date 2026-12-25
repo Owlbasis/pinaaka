@@ -31,7 +31,7 @@ export default function Home() {
                 browser, and share it with one link.
               </p>
               <Link href={myGlimpsePath} className="btn btn-secondary">
-                Read the MyGlimpse case study
+                Read the case study
               </Link>
             </div>
             <Image
