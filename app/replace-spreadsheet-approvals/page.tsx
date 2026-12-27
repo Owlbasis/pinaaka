@@ -1,12 +1,14 @@
 import Link from "next/link";
+import { socialCardSize } from "../guideSocialCard";
 import Footer from "@/components/sections/Footer";
 import { approvalGuidePath, automationPath, pageMetadata } from "../site";
 import ApprovalSavings from "./ApprovalSavings";
 
 export const metadata = pageMetadata(
-  "How to Replace Spreadsheet Approvals | Charcoal Labs",
+  "How to Replace a Manual Approval Workflow | Charcoal Labs",
   "Move Excel or Google Sheets approvals into a trackable workflow. Use a worked purchase approval example, a workflow template, and a time-savings calculator.",
   approvalGuidePath,
+  { url: `${approvalGuidePath}/social-card`, ...socialCardSize, alt: "Replace manual approvals with a workflow template and time-savings calculator" },
 );
 
 export default function ApprovalGuidePage() {
