@@ -1,12 +1,14 @@
 import BookingLink from "@/components/BookingLink";
 import Link from "next/link";
+import { socialCardSize } from "../guideSocialCard";
 import Footer from "@/components/sections/Footer";
 import { mvpChecklistPath, mvpPath, myGlimpsePath, pageMetadata } from "../site";
 
 export const metadata = pageMetadata(
-  "MVP Scope Checklist and One-Page Brief | Charcoal Labs",
+  "MVP Development Checklist and Scope Template | Charcoal Labs",
   "Scope a startup MVP around a complete first-user workflow. Use a screen recording example, a release checklist, and a reusable one-page brief.",
   mvpChecklistPath,
+  { url: `${mvpChecklistPath}/social-card`, ...socialCardSize, alt: "MVP development checklist with a free one-page scope template" },
 );
 
 export default function MvpScopeChecklistPage() {
